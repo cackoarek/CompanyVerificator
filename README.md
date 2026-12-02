@@ -224,3 +224,12 @@ Procedury i wagi ryzyka zaimplementowane w silniku aplikacji odpowiadają polski
 - **Ustawa z dnia 13 kwietnia 2022 r. o szczególnych rozwiązaniach w zakresie przeciwdziałania wspieraniu agresji na Ukrainę** (Dz.U. poz. 835) – krajowa lista sankcyjna MSWiA.
 - **Rozporządzenia Rady (UE)** w sprawie środków ograniczających w związku z działaniami destabilizującymi sytuację na Ukrainie (reżim sankcyjny UE).
 - **Wytyczne Ministerstwa Finansów** dotyczące dochowania należytej staranności przez nabywców towarów w transakcjach krajowych.
+
+---
+
+## ☕ Wsparcie projektu
+
+Podoba Ci się to, co robię? Jeśli **CompanyVerificator** oszczędza Ci czas, możesz postawić mi wirtualną kawę:
+
+[![Postaw mi kawę na Suppi.pl](https://img.shields.io/badge/Suppi.pl-Postaw%20mi%20kaw%C4%99-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://suppi.pl/cackoarek)
+
