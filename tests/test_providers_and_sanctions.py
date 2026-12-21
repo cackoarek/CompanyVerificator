@@ -20,7 +20,7 @@ from src.providers.vies_client import check_vies_vat
 @pytest.mark.asyncio
 async def test_mf_white_list_and_virtual_account():
     with respx.mock(assert_all_called=True) as mock:
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/api/search/nip/9512120077.*").mock(
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/api/search/nip/9512120077.*").mock(
             return_value=httpx.Response(
                 200,
                 json={
@@ -40,7 +40,7 @@ async def test_mf_white_list_and_virtual_account():
             )
         )
         mock.get(
-            url__regex=r"https://wl-api\.mf\.gov\.pl/api/check/nip/9512120077/bank-account/93109000047777010097655657.*"
+            url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/api/check/nip/9512120077/bank-account/93109000047777010097655657.*"
         ).mock(
             return_value=httpx.Response(
                 200,
