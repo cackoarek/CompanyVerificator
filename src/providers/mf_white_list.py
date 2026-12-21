@@ -9,9 +9,9 @@ import httpx
 from src.core.validators import clean_nip, clean_nrb, clean_regon
 from src.providers.base import http_request_with_retry
 
-MF_SEARCH_URL = "https://wl-api.mf.gov.pl/api/search/nip"
-MF_SEARCH_REGON_URL = "https://wl-api.mf.gov.pl/api/search/regon"
-MF_CHECK_URL = "https://wl-api.mf.gov.pl/api/check/nip"
+MF_SEARCH_URL = "https://wykazpodatnikowvat.mf.gov.pl/api/search/nip"
+MF_SEARCH_REGON_URL = "https://wykazpodatnikowvat.mf.gov.pl/api/search/regon"
+MF_CHECK_URL = "https://wykazpodatnikowvat.mf.gov.pl/api/check/nip"
 
 
 async def fetch_mf_white_list(

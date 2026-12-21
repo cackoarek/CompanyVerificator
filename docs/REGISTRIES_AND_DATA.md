@@ -8,7 +8,7 @@ Dokument opisuje specyfikację integrowanych rejestrów państwowych, mechanizmy
 
 | Rejestr | Instytucja Odpowiedzialna | Protokół / Źródło | Zakres Danych |
 | :--- | :--- | :--- | :--- |
-| **Biała Lista Podatników VAT** | Ministerstwo Finansów (KAS) | REST API (`wl-api.mf.gov.pl`) | Status rejestracji VAT, pełna nazwa, REGON, KRS, adres siedziby, numery rachunków rozliczeniowych, status kont wirtualnych, unikalny `requestId`. |
+| **Biała Lista Podatników VAT** | Ministerstwo Finansów (KAS) | REST API (`wykazpodatnikowvat.mf.gov.pl`) | Status rejestracji VAT, pełna nazwa, REGON, KRS, adres siedziby, numery rachunków rozliczeniowych, status kont wirtualnych, unikalny `requestId`. |
 | **Krajowy Rejestr Sądowy (KRS)** | Ministerstwo Sprawiedliwości | Otwarty REST API (`api-krs.ms.gov.pl`) | Odpis aktualny (Dział 1: dane podmiotu, forma; Dział 2: reprezentacja, zarząd, prokurenci; Dział 3: kody PKD; Dział 6: likwidacja, upadłość, restrukturyzacja). |
 | **Centralny Rejestr Beneficjentów Rzeczywistych (CRBR)** | Ministerstwo Finansów | Otwarty REST API (`crbr.podatki.gov.pl`) | Lista osób fizycznych sprawujących bezpośrednią lub pośrednią kontrolę (UBO) wraz ze stopniem udziału/uprawnień. |
 | **Centralna Ewidencja Działalności Gospodarczej (CEIDG)** | Ministerstwo Rozwoju i Technologii | Hurtownia Danych CEIDG v2 (`dane.biznes.gov.pl`) | Status wpisu jednoosobowych działalności gospodarczych (aktywny, zawieszony, wykreślony), data rozpoczęcia, kody PKD. |

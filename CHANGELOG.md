@@ -6,6 +6,15 @@ Format wzorowany na [Keep a Changelog](https://keepachangelog.com/pl/1.0.0/).
 
 ---
 
+## [Nieopublikowane] — 2026-12-21
+
+### Zmieniono (Changed)
+- **Aktualizacja adresu API Białej Listy Podatników VAT (MF):**
+  - Zmieniono domenę API z wyłączonej `wl-api.mf.gov.pl` na nową oficjalną `wykazpodatnikowvat.mf.gov.pl` w `src/providers/mf_white_list.py` (`MF_SEARCH_URL`, `MF_SEARCH_REGON_URL`, `MF_CHECK_URL`).
+  - Zaktualizowano mocki w testach (`tests/test_providers_and_sanctions.py`) oraz dokumentację (`docs/REGISTRIES_AND_DATA.md`).
+
+---
+
 ## [0.2.0] — 2026-11-26
 
 ### Dodano (Added)
