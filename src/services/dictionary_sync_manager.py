@@ -8,11 +8,11 @@ Zarządza:
 
 import asyncio
 from datetime import datetime, timezone
-import logging
 from typing import Any, Dict, List, Optional
 import httpx
 
 from src.core.database import Database
+from src.core.logging_config import app_logger as logger
 from src.domain.dictionaries.public_companies import (
     CACHE_TTL_SECONDS,
     get_public_companies_stats,
@@ -25,8 +25,6 @@ from src.providers.sanctions.sync_service import (
     sync_knf_warnings,
     sync_mswia_sanctions,
 )
-
-logger = logging.getLogger(__name__)
 
 # Reguły przedawnienia słowników
 SANCTIONS_TTL_HOURS = 24  # Listy sankcyjne powinny być odświeżane co 24h
