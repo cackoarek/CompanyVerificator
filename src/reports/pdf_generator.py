@@ -39,8 +39,8 @@ def register_pdf_fonts() -> Tuple[str, str]:
         ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
     ]
     for reg_path, bold_path in candidate_pairs:
-        p_reg = Path(reg_path)
-        p_bold = Path(bold_path)
+        p_reg = Path(str(reg_path))
+        p_bold = Path(str(bold_path))
         if p_reg.is_file() and p_bold.is_file():
             try:
                 pdfmetrics.registerFont(TTFont("DejaVuSans", str(p_reg)))

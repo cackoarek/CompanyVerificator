@@ -138,7 +138,7 @@ async def fetch_crbr_beneficiaries(client: httpx.AsyncClient, nip: str) -> Dict[
         data = resp.json()
         beneficjenci: List[str] = []
 
-        raw_list = []
+        raw_list: List[Any] = []
         if isinstance(data, list):
             # Odpowiedź z /adcrbr/api/pobierzZgloszeniaPoNIP to lista zgłoszeń, najświeższe na początku
             if not data:

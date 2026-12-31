@@ -106,7 +106,7 @@ def _is_young_entity(data_rozpoczecia: Optional[str], months_threshold: int = 6)
     return days is not None and 0 <= days < months_threshold * 30
 
 
-def evaluate_risk(inp: RiskEvaluationInput) -> Tuple[int, List[RiskFactor], PoziomRyzykaAML, DecyzjaWspolpracy, str, bool]:
+def evaluate_risk(inp: RiskEvaluationInput) -> Tuple[int, List[RiskFactor], PoziomRyzykaAML, DecyzjaWspolpracy, str, bool, KycScorecard]:
     """
     Deterministycznie wylicza punkty ryzyka, listę czynników ryzyka, poziom ryzyka,
     decyzję o współpracy, uzasadnienie merytoryczne oraz flagę wymaganego MPP.
@@ -649,7 +649,7 @@ def evaluate_kyc_scorecard(inp: RiskEvaluationInput) -> KycScorecard:
 
     # 4. Branża i skala obrotów (ocena wg katalogu PKD)
     pkd_cat = PkdRiskCategory.STANDARD
-    special_entries = []
+    special_entries: List[Any] = []
     if inp.kody_pkd:
         pkd_cat, special_entries, _ = evaluate_company_pkd_profile(
             inp.kody_pkd,

@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 from zoneinfo import ZoneInfo
 
 from fastapi import Request
@@ -83,7 +83,7 @@ templates.env.filters["decyzja_label"] = format_decyzja_label
 
 
 def get_db(request: Request) -> Database:
-    db: Database = getattr(request.app.state, "db", None)
+    db: Optional[Database] = getattr(request.app.state, "db", None)
     if db is None:
         db = Database()
         request.app.state.db = db

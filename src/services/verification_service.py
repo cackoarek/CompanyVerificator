@@ -377,9 +377,11 @@ class VerificationService:
             or krz_res.get("has_restructuring")
             or krz_res.get("has_liquidation")
         )
-        krz_status = krz_res.get("status", "CZYSTY")
-        krz_wpisy = krz_res.get("wpisy", [])
-        krz_szczegoly = krz_res.get("opisy", [])
+        krz_status = str(krz_res.get("status", "CZYSTY"))
+        raw_krz_wpisy = krz_res.get("wpisy")
+        krz_wpisy: List[Dict[str, Any]] = list(raw_krz_wpisy) if isinstance(raw_krz_wpisy, list) else []
+        raw_krz_opisy = krz_res.get("opisy")
+        krz_szczegoly: List[str] = list(raw_krz_opisy) if isinstance(raw_krz_opisy, list) else []
 
         # Badanie systemu celnego EORI (Komisja Europejska – EOS)
         eori_res: Dict[str, Any] = {}
@@ -441,8 +443,8 @@ class VerificationService:
             wsp_details = krs_data.get("wspolnicy_details") or []
 
             # Dopasowywanie zanonimizowanych wspólników z KRS (np. I*** P*****, 6**********) do pełnych danych z CRBR
-            wspolnicy: List[str] = []
-            deanonymized_persons: List[str] = []
+            wspolnicy = []
+            deanonymized_persons = []
             if wsp_details:
                 for kw in wsp_details:
                     matched_cb = None
