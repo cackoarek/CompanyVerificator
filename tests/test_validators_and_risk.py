@@ -1,6 +1,7 @@
 """Testy jednostkowe walidatorów identyfikatorów oraz deterministycznego silnika ryzyka."""
 
 from decimal import Decimal
+
 import pytest
 
 from src.core.validators import (
@@ -230,8 +231,16 @@ def test_kyc_scorecard_giif_and_virtual_office_detection():
 
 
 def test_public_companies_dictionary_and_legal_forms():
-    from src.domain.dictionaries.public_companies import is_public_company, load_cached_companies
-    from src.domain.dictionaries.legal_forms import evaluate_legal_form, LegalFormType
+    from src.domain.dictionaries.legal_forms import LegalFormType, evaluate_legal_form
+    from src.domain.dictionaries.public_companies import (
+        CACHE_FILE,
+        SEED_FILE,
+        is_public_company,
+        load_cached_companies,
+    )
+
+    if not CACHE_FILE.exists() and not SEED_FILE.exists():
+        pytest.skip("Brak lokalnego pliku cache/seed spółek publicznych (data/public_companies_cache.json)")
 
     # 1. Weryfikacja załadowania bazy
     companies = load_cached_companies()
@@ -272,9 +281,9 @@ def test_public_companies_dictionary_and_legal_forms():
 
 
 def test_krz_parser_and_risk_evaluation():
-    from src.providers.krz_client import parse_krs_dzial6_insolvency
-    from src.domain.risk_engine import RiskEvaluationInput, evaluate_risk
     from src.domain.enums import PoziomRyzykaAML
+    from src.domain.risk_engine import RiskEvaluationInput, evaluate_risk
+    from src.providers.krz_client import parse_krs_dzial6_insolvency
 
     # 1. Test parsera Działu 6 KRS
     sample_dzial6_krs = {
@@ -342,8 +351,8 @@ def test_krz_parser_and_risk_evaluation():
 
 
 def test_eori_client_and_risk_evaluation():
-    from src.providers.eori_client import _parse_eori_response, build_eori_number
     from src.domain.risk_engine import RiskEvaluationInput, evaluate_risk
+    from src.providers.eori_client import _parse_eori_response, build_eori_number
 
     # 1. Sprawdzenie formatowania numeru EORI
     assert build_eori_number("5260251049", "PL") == "PL526025104900000"

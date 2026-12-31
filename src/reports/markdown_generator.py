@@ -114,7 +114,7 @@ def render_card_markdown(card: VerificationCard) -> str:
             f"  * **Sprawdzany rachunek:** `{card.zweryfikowany_rachunek or 'Nie podano'}`",
             f"  * **MF Request ID:** `{card.mf_request_id or 'Brak'}`",
             f"  * **Zarejestrowane rachunki w MF ({len(card.rachunki_zgloszone_mf)}):**" if card.rachunki_zgloszone_mf else (
-                f"  * **Zarejestrowane rachunki w MF:** ⚠️ Brak zgłoszonych rachunków w wykazie MF!" if card.platnik_vat_czynny else f"  * **Zarejestrowane rachunki w MF:** Nie dotyczy"
+                "  * **Zarejestrowane rachunki w MF:** ⚠️ Brak zgłoszonych rachunków w wykazie MF!" if card.platnik_vat_czynny else "  * **Zarejestrowane rachunki w MF:** Nie dotyczy"
             ),
         ]
     )

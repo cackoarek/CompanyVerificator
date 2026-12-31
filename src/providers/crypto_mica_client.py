@@ -7,14 +7,14 @@ Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2023/1114 (MiCA):
 """
 
 import asyncio
-from datetime import datetime, timezone
-import json
 import logging
 import re
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+
 import httpx
 
-from src.config import HTTP_TIMEOUT_SECONDS, APP_USER_AGENT
+from src.config import APP_USER_AGENT, HTTP_TIMEOUT_SECONDS
 from src.providers.base import http_request_with_retry
 
 logger = logging.getLogger(__name__)

@@ -9,18 +9,16 @@ Zarządza:
 import asyncio
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+
 import httpx
 
 from src.core.database import Database
 from src.core.logging_config import app_logger as logger
 from src.domain.dictionaries.public_companies import (
-    CACHE_TTL_SECONDS,
     get_public_companies_stats,
     sync_public_companies_from_web,
 )
 from src.providers.sanctions.sync_service import (
-    seed_default_sanctions,
-    sync_all_sanctions,
     sync_eu_sanctions,
     sync_knf_warnings,
     sync_mswia_sanctions,
@@ -195,7 +193,7 @@ class DictionarySyncManager:
         """Sprawdza reguły przedawnienia i aktualizuje tylko te słowniki, które tego wymagają."""
         results = []
         statuses = {s["id"]: s for s in self.get_dictionaries_status()}
-        now = datetime.now(timezone.utc)
+        datetime.now(timezone.utc)
 
         # 1. Spółki publiczne GPW / NewConnect
         gpw_status = statuses.get("PUBLIC_COMPANIES", {})

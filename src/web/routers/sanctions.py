@@ -14,9 +14,12 @@ router = APIRouter(prefix="/rejestry", tags=["Rejestry i Sankcje"])
 @router.get("", response_class=HTMLResponse)
 async def registries_page(request: Request):
     """Widok statusu rejestrów publicznych, list sankcyjnych oraz wbudowanych słowników."""
-    from src.domain.dictionaries.public_companies import get_public_companies_stats
-    from src.domain.dictionaries.virtual_offices_catalog import KNOWN_MASS_REGISTRATION_PATTERNS, VIRTUAL_OFFICE_KEYWORDS
     from src.domain.dictionaries.pkd_catalog import HIGH_RISK_AML_PKD, REGULATED_KNF_PKD
+    from src.domain.dictionaries.public_companies import get_public_companies_stats
+    from src.domain.dictionaries.virtual_offices_catalog import (
+        KNOWN_MASS_REGISTRATION_PATTERNS,
+        VIRTUAL_OFFICE_KEYWORDS,
+    )
     from src.web.dependencies import get_dict_sync_manager
 
     db = get_db(request)
@@ -62,7 +65,7 @@ async def trigger_sync_all_dictionaries(request: Request):
 @router.post("/sync-public-companies", response_class=HTMLResponse)
 async def trigger_public_companies_sync(request: Request):
     """Ręcznie synchronizuje listę spółek publicznych (GPW / NewConnect) z Internetu."""
-    from src.domain.dictionaries.public_companies import sync_public_companies_from_web, get_public_companies_stats
+    from src.domain.dictionaries.public_companies import get_public_companies_stats, sync_public_companies_from_web
 
     count = await sync_public_companies_from_web(force=True)
     stats = get_public_companies_stats()
@@ -105,7 +108,10 @@ async def view_public_companies_modal(request: Request, q: str = ""):
 @router.get("/dictionaries/virtual-offices", response_class=HTMLResponse)
 async def view_virtual_offices_modal(request: Request):
     """Zwraca modal ze wzorcami adresów masowych i wirtualnych biur."""
-    from src.domain.dictionaries.virtual_offices_catalog import KNOWN_MASS_REGISTRATION_PATTERNS, VIRTUAL_OFFICE_KEYWORDS
+    from src.domain.dictionaries.virtual_offices_catalog import (
+        KNOWN_MASS_REGISTRATION_PATTERNS,
+        VIRTUAL_OFFICE_KEYWORDS,
+    )
 
     return templates.TemplateResponse(
         request=request,

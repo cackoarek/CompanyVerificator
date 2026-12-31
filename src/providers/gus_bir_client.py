@@ -1,6 +1,5 @@
 """Asynchroniczny klient rejestru REGON (GUS BIR 1.1 / BIR 1.2)."""
 
-import asyncio
 import re
 from typing import Any, Dict, Optional
 from xml.etree import ElementTree as ET
@@ -237,12 +236,12 @@ class GusBirClient:
                                 if not krs_val and krs_cand and ("KRS" in rod_rejestru or "PRZEDSIĘBIORCÓW" in rod_rejestru or len(krs_cand) == 10):
                                     krs_val = krs_cand.strip().zfill(10)
                                     app_logger.info(f"GUS BIR: Pozyskano KRS {krs_val} z pełnego raportu dla REGON {raw.get('Regon')}")
-                                
+
                                 # Daty założenia / rejestracji z rejestru REGON
                                 data_powstania_val = dane_full.findtext("praw_dataPowstania") or None
                                 data_rozpoczecia_val = dane_full.findtext("praw_dataRozpoczeciaDzialalnosci") or None
                                 data_wpisu_rejestru_val = dane_full.findtext("praw_dataWpisuDoRejestruEwidencji") or None
-                                
+
                                 # Dokładniejsza forma prawna z REGON (np. STOWARZYSZENIA NIEWPISANE DO KRS)
                                 szczegolna_forma = dane_full.findtext("praw_szczegolnaFormaPrawna_Nazwa")
                                 if szczegolna_forma:

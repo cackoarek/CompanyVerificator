@@ -7,6 +7,7 @@ W Polsce numer EORI przyjmuje schemat: PL + NIP + 00000.
 
 import re
 from typing import Any, Dict, Optional
+
 import httpx
 
 from src.core.validators import clean_nip
@@ -20,13 +21,13 @@ def build_eori_number(nip_or_eori: str, country_code: str = "PL") -> str:
     cleaned = re.sub(r"[^A-Za-z0-9]", "", nip_or_eori).upper()
     if cleaned.startswith(country_code.upper()):
         return cleaned
-    
+
     # Jeśli podano sam NIP 10-cyfrowy dla Polski
     if country_code.upper() == "PL":
         nip_clean = clean_nip(cleaned)
         if len(nip_clean) == 10:
             return f"PL{nip_clean}00000"
-    
+
     return f"{country_code.upper()}{cleaned}"
 
 
@@ -104,7 +105,7 @@ async def validate_eori(
         )
         if resp.status_code == 200:
             return _parse_eori_response(resp.text, target_eori)
-        
+
         return {
             "valid": False,
             "eori": target_eori,

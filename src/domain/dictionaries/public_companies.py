@@ -5,15 +5,14 @@ Zgodnie z:
 - Art. 42 ust. 1 pkt 1 ustawy AML - prawo do stosowania uproszczonych środków należytej staranności (SDD).
 """
 
-import asyncio
 import json
 import logging
-import os
 import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
+
 import httpx
 
 logger = logging.getLogger(__name__)
@@ -118,10 +117,10 @@ def get_public_companies_stats() -> dict:
     from datetime import datetime, timezone
     last_sync_str = datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S") if mtime > 0 else "Brak"
     last_sync_iso = datetime.fromtimestamp(mtime, tz=timezone.utc).isoformat() if mtime > 0 else None
-    
+
     gpw_count = sum(1 for c in companies if c.market == "GPW")
     nc_count = sum(1 for c in companies if c.market == "NEWCONNECT")
-    
+
     return {
         "total": len(companies),
         "gpw_count": gpw_count,
@@ -136,7 +135,7 @@ def get_public_companies_stats() -> dict:
 
 async def sync_public_companies_from_web(force: bool = False) -> int:
     """Pobiera i aktualizuje listę spółek publicznych (GPW / NewConnect) z Internetu.
-    
+
     Zapisuje wynik w `data/public_companies_cache.json`.
     Zwraca liczbę zaktualizowanych podmiotów.
     """
@@ -223,7 +222,7 @@ def is_public_company(
     nip: Optional[str] = None,
 ) -> Optional[PublicCompanyEntry]:
     """Sprawdza czy dany podmiot jest spółką publiczną (GPW lub NewConnect).
-    
+
     Weryfikacja odbywa się według:
     1. Numeru KRS (jeśli znany)
     2. Dopasowania nazwy do katalogu spółek giełdowych

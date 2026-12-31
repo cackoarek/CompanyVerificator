@@ -9,7 +9,7 @@ Sklasyfikowany zgodnie z:
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Tuple
 
 
 class PkdRiskCategory(str, Enum):

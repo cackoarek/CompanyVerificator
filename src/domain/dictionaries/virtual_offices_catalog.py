@@ -1,7 +1,7 @@
 """Katalog i baza wzorców wirtualnych biur, centrów coworkingowych i adresów masowej rejestracji w Polsce."""
 
 import re
-from typing import List, Optional, Tuple
+from typing import Optional, Tuple
 
 VIRTUAL_OFFICE_KEYWORDS = (
     "wirtualne biuro",

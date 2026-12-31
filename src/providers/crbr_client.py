@@ -84,7 +84,7 @@ def _format_beneficiary_entry(item: Dict[str, Any]) -> str:
                     rola_parts.append(f"{r_opis}: {ilosc} {jm}".strip())
                 elif r_opis:
                     rola_parts.append(r_opis)
-    
+
     if not rola_parts:
         r_legacy = (item.get("charakterUprawnien") or item.get("rola") or "").strip()
         if r_legacy:

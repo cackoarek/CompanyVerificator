@@ -23,7 +23,7 @@ async def test_verification_service_full_flow_and_pdf(tmp_path: Path):
     audit_svc = AuditService(db=db, audits_dir=audits_dir)
 
     with respx.mock(assert_all_called=False) as mock:
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/api/search/nip/5250001090.*").mock(
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/api/search/nip/5250001090.*").mock(
             return_value=httpx.Response(
                 200,
                 json={
@@ -104,7 +104,7 @@ async def test_offline_blocks_analyst_approval(tmp_path: Path):
 
     with respx.mock(assert_all_called=False) as mock:
         mock.get(url__regex=r"https://dane\.biznes\.gov\.pl/api/ceidg/.*").mock(return_value=httpx.Response(404))
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/.*").mock(return_value=httpx.Response(503))
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/.*").mock(return_value=httpx.Response(503))
         card = await svc.verify_company(identifier="5250001090", force=True)
 
     assert card.blad_polaczenia is True
@@ -134,7 +134,7 @@ async def test_batch_parsing_and_execution(tmp_path: Path):
 
     with respx.mock(assert_all_called=False) as mock:
         mock.get(url__regex=r"https://dane\.biznes\.gov\.pl/api/ceidg/.*").mock(return_value=httpx.Response(404))
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/.*").mock(
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/.*").mock(
             return_value=httpx.Response(404)
         )
         summary = await batch_svc.run_batch(csv_items, filename="test.csv")
@@ -154,7 +154,7 @@ async def test_verification_by_regon_flow(tmp_path: Path):
     svc = VerificationService(db=db, audits_dir=tmp_path / "audits")
 
     with respx.mock(assert_all_called=False) as mock:
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/api/search/regon/012100784.*").mock(
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/api/search/regon/012100784.*").mock(
             return_value=httpx.Response(
                 200,
                 json={

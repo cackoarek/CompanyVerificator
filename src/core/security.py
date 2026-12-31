@@ -5,7 +5,7 @@ import secrets
 import time
 import urllib.parse
 from collections import defaultdict
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from fastapi import Request
 
@@ -21,7 +21,7 @@ def _get_signing_key(secret: str) -> bytes:
 
 def create_session_token(secret: str, max_age: float = DEFAULT_SESSION_MAX_AGE_SECONDS) -> str:
     """Generuje kryptograficznie podpisany token sesji z timestampem (HMAC-SHA256).
-    
+
     Format: timestamp.random_nonce.hmac_signature
     """
     ts = str(int(time.time()))
@@ -127,7 +127,7 @@ _VERIFY_MAX_RPM = 60  # Maksymalnie 60 zapytań weryfikacyjnych na minutę z jed
 
 def check_verify_rate_limit(client_ip: str, max_requests: int = _VERIFY_MAX_RPM, window_seconds: float = 60.0) -> bool:
     """Ochrona przed floodem zapytań do rejestrów rządowych (Sliding Window Rate Limiter).
-    
+
     Zwraca True jeśli żądanie mieści się w limicie, False jeśli przekroczono.
     """
     now = time.time()

@@ -11,6 +11,7 @@ System obsługuje:
 """
 
 from typing import Any, Dict, List, Optional
+
 import httpx
 
 from src.config import KRZ_API_KEY, KRZ_API_URL

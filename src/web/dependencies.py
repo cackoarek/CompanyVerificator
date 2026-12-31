@@ -1,14 +1,14 @@
 """Zależności FastAPI (baza danych, serwisy domenowe, kontekst szablonów)."""
 
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict
+from zoneinfo import ZoneInfo
 
 from fastapi import Request
 from fastapi.templating import Jinja2Templates
 
 from src import __version__
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
 from src.config import ALLOW_DELETION, APP_TIMEZONE, AUDITS_DIR, TEMPLATES_DIR
 from src.core.database import Database
 from src.core.security import is_request_authenticated
@@ -31,12 +31,12 @@ def format_app_datetime(dt_val: Any, fmt: str = "%Y-%m-%d %H:%M") -> str:
             dt = datetime.fromisoformat(s)
         else:
             dt = datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
-        
+
         try:
             target_tz = ZoneInfo(APP_TIMEZONE)
         except Exception:
             target_tz = ZoneInfo("Europe/Warsaw")
-            
+
         local_dt = dt.astimezone(target_tz)
         return local_dt.strftime(fmt)
     except Exception:

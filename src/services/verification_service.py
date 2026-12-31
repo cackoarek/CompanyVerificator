@@ -387,7 +387,7 @@ class VerificationService:
             try:
                 eori_res = await validate_eori(http_client, nip=nip, country_code=country_code or "PL")
                 raw_evidence["eori"] = eori_res
-            except Exception as exc_eori:
+            except Exception:
                 eori_res = {"valid": False, "status_descr": "Błąd zapytania EORI", "blad_polaczenia": True}
         eori_num = eori_res.get("eori")
         eori_valid = eori_res.get("valid")
@@ -545,7 +545,7 @@ class VerificationService:
             )
             if is_vat_group_member:
                 # Podmiot wykreślony z indywidualnego rejestru VAT z mocy art. 96 ust. 7ba (rozlicza się w ramach Grupy VAT)
-                status_vat = f"Członek Grupy VAT (art. 96 ust. 7ba ustawy o VAT)"
+                status_vat = "Członek Grupy VAT (art. 96 ust. 7ba ustawy o VAT)"
                 platnik_vat_czynny = True
             elif not raw_vat or "brak w wykazie" in raw_vat.lower():
                 if is_sports_club_or_association:
@@ -606,7 +606,7 @@ class VerificationService:
         sankcje_ue = any(h.source in ("EU", "LOCAL_SEED") for h in sanction_hits)
         sankcje_knf = any(h.source == "KNF" for h in sanction_hits)
         sankcje_inne = any(h.source not in ("MSWIA", "EU", "LOCAL_SEED", "KNF") for h in sanction_hits)
-        
+
         source_labels = {
             "MSWIA": "Lista MSWiA (Polska)",
             "EU": "Lista Sankcyjna UE",

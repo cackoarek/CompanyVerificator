@@ -30,7 +30,7 @@ def test_web_home_verify_history_and_exports(tmp_path: Path, monkeypatch):
     assert "CompanyVerificator" in resp_home.text
 
     with respx.mock(assert_all_called=False) as mock:
-        mock.get(url__regex=r"https://wl-api\.mf\.gov\.pl/api/search/nip/5250001090.*").mock(
+        mock.get(url__regex=r"https://wykazpodatnikowvat\.mf\.gov\.pl/api/search/nip/5250001090.*").mock(
             return_value=httpx.Response(
                 200,
                 json={
@@ -228,10 +228,10 @@ def test_how_it_works_page_publicly_accessible(tmp_path: Path, monkeypatch):
 def test_signed_session_tokens_and_security_hardening(tmp_path: Path, monkeypatch):
     """Testuje podpis kryptograficzny ciasteczek sesyjnych HMAC, nagłówek HSTS i rate limiting."""
     from src.core.security import (
-        create_session_token,
-        verify_session_token,
         check_verify_rate_limit,
+        create_session_token,
         reset_verify_rate_limits,
+        verify_session_token,
     )
 
     # 1. Test HMAC session token
