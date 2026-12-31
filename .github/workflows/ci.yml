@@ -1,0 +1,67 @@
+name: CI - Code Quality & Tests
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'requirements*.txt'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run Ruff Lint
+        run: |
+          ruff check .
+
+      - name: Run Mypy Type Checking
+        run: |
+          mypy src/
+
+      - name: Run test suite (pytest)
+        run: |
+          pytest -v
+
+      - name: Add Step Summary
+        run: |
+          echo "### 🧪 Wyniki testów i analizy (Python ${{ matrix.python-version }})" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status:** ✅ Zakończono sukcesem" >> $GITHUB_STEP_SUMMARY
+          echo "- **Statyczna typizacja:** Mypy (\`src/\`) bez błędów" >> $GITHUB_STEP_SUMMARY
+          echo "- **Jakość kodu:** Ruff lint bez uwag" >> $GITHUB_STEP_SUMMARY
+          echo "- **Testy:** pytest zakończony sukcesem" >> $GITHUB_STEP_SUMMARY

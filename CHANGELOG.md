@@ -8,6 +8,12 @@ Format wzorowany na [Keep a Changelog](https://keepachangelog.com/pl/1.0.0/).
 
 ## [Nieopublikowane] — 2026-12-31
 
+### Dodano (Added)
+- **GitHub Actions CI/CD i automatyczne wydawanie wersji:**
+  - `.github/workflows/ci.yml`: macierz testów i kontroli jakości na Pythonie `3.10`, `3.11`, `3.12` (`ruff check .`, `mypy src/`, `pytest -v`).
+  - `.github/workflows/release.yml`: automatyczny pipeline wydań po wypchnięciu tagu `v*` (quality gate z `ruff`/`pytest`/`python -m build`, aktualizacja wersji w `pyproject.toml`, `src/__init__.py` i `CHANGELOG.md`, generowanie Release Notes oraz publikacja GitHub Release).
+  - `.github/scripts/update_changelog.py`: skrypt automatycznie przenoszący wpisy z `[Nieopublikowane]`/`[Unreleased]` do nowej sekcji wersji lub generujący je z historii commitów.
+
 ### Zmieniono (Changed)
 - **Logowanie automatycznej synchronizacji słowników do `companyVerificator.log`:**
   - Przepięto logger w `src/services/dictionary_sync_manager.py` z lokalnego `logging.getLogger(__name__)` na centralny `app_logger` (`src/core/logging_config.py`), dzięki czemu zdarzenia startu pętli harmonogramu, aktualizacje list (`MSWIA`, `EU`, `KNF`, `GPW`) oraz błędy synchronizacji są zapisywane w `companyVerificator.log` i na `stdout`.
